@@ -43,6 +43,7 @@ improves the shared tool.
 - Read the contributor guide: `CONTRIBUTING.md`
 - Read the launch guardrails: `docs/launch/viral-without-leaks.md`
 - Run validation: `bash harness/run_harness.sh`
+- Build the tiny demo: `python3 scripts/build_tiny_demo.py`
 
 ## Current Status
 
@@ -66,6 +67,7 @@ docs/                         Product, whitepaper, node, governance, and safety 
 docs/launch/                  Legal-safe launch kit and outreach drafts
 stages/                       Numbered build workflow
 scripts/validate_workspace.py Structural validator
+scripts/build_tiny_demo.py    Synthetic public-safe bundle demo
 harness/run_harness.sh        Machine-checkable done condition
 src/unfable/                  Future product source package
 tests/                        Future tests and fixtures
@@ -98,6 +100,17 @@ UNFABLE's public launch frame is transparency without leaks. Do not use leaked
 system prompts, hidden provider instructions, raw transcripts, or private logs as
 growth fuel. Use the launch kit in `docs/launch/` for safe posts, creator
 outreach, and the first local demo.
+
+## Tiny Demo
+
+```bash
+python3 scripts/build_tiny_demo.py --output-dir /tmp/unfable_tiny_demo
+python3 -m json.tool /tmp/unfable_tiny_demo/contribution_bundle.json
+python3 -m json.tool /tmp/unfable_tiny_demo/redaction_report.json
+```
+
+The tiny demo uses synthetic private-looking input in memory and writes only
+public-safe artifacts. It does not upload anything.
 
 ## Local Fable Token Scan
 

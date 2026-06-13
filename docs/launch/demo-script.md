@@ -18,6 +18,34 @@ OK UNFABLE workspace validation passed
 
 ## Public-Safe Local Scan
 
+For the first public demo, use the synthetic tiny demo. It proves the local
+validation shape without touching real user transcripts:
+
+```bash
+python3 scripts/build_tiny_demo.py --output-dir /tmp/unfable_tiny_demo
+```
+
+Show:
+
+- `privacy_mode: public_safe`
+- `automatic_upload: false`
+- bundle path
+- redaction report path
+
+Then inspect the public-safe files:
+
+```bash
+python3 -m json.tool /tmp/unfable_tiny_demo/contribution_bundle.json
+python3 -m json.tool /tmp/unfable_tiny_demo/redaction_report.json
+```
+
+Do not show or create raw transcript files.
+
+## Optional Local Transcript Scan
+
+After the synthetic demo works, a contributor may run the local transcript scan
+against their own machine:
+
 ```bash
 python3 scripts/count_fable_tokens.py --output-dir /tmp/unfable_public_safe_demo
 ```
@@ -30,7 +58,7 @@ Show:
 
 Do not show private transcript paths or raw logs.
 
-## Inspect The Bundle
+## Inspect The Optional Scan Bundle
 
 ```bash
 python3 -m json.tool /tmp/unfable_public_safe_demo/fable_token_summary.json
@@ -49,7 +77,7 @@ to your own local environment before recording.
 
 ```bash
 rg -n "username|hostname|private-project|absolute-path|API_KEY|SECRET" \
-  /tmp/unfable_public_safe_demo
+  /tmp/unfable_tiny_demo /tmp/unfable_public_safe_demo
 ```
 
 Expected for a clean public demo:

@@ -43,6 +43,7 @@ REQUIRED_FILES = [
     "docs/launch/creator-brief.md",
     "docs/launch/demo-script.md",
     "harness/run_harness.sh",
+    "scripts/build_tiny_demo.py",
     "scripts/count_fable_tokens.py",
     "tests/fixtures/sanitizer-behavior.md",
 ]
@@ -142,6 +143,7 @@ def validate_docs(root: Path) -> list[str]:
     roadmap_doc = root / "ROADMAP.md"
     launch_doc = root / "docs/launch/viral-without-leaks.md"
     launch_checklist_doc = root / "docs/launch/quiet-launch-checklist.md"
+    demo_script_doc = root / "docs/launch/demo-script.md"
 
     openai_text = openai_doc.read_text(encoding="utf-8") if openai_doc.is_file() else ""
     for required in (
@@ -278,6 +280,18 @@ def validate_docs(root: Path) -> list[str]:
     roadmap_text = roadmap_doc.read_text(encoding="utf-8") if roadmap_doc.is_file() else ""
     if "Non-Roadmap" not in roadmap_text or "Model cloning" not in roadmap_text:
         errors.append("ROADMAP must include non-roadmap safety boundaries")
+
+    demo_script_text = (
+        demo_script_doc.read_text(encoding="utf-8") if demo_script_doc.is_file() else ""
+    )
+    for required in (
+        "scripts/build_tiny_demo.py",
+        "public-safe",
+        "automatic_upload: false",
+        "Do not show or create raw transcript files",
+    ):
+        if required not in demo_script_text:
+            errors.append(f"demo script doc missing tiny-demo language: {required}")
 
     return errors
 
