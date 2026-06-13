@@ -1,0 +1,32 @@
+# Local source exports and rich documents
+*.pages
+*.key
+*.numbers
+
+# OS/editor noise
+.DS_Store
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Local logs and temporary output
+logs/
+tmp/
+.codex-log/
+*_tokens_by_message.csv
+*_token_summary.json
+private-diagnostic*/
+contribution-bundles/

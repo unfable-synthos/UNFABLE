@@ -1,0 +1,30 @@
+name: Safety report
+description: Report a sanitizer, privacy, attribution, or misuse-boundary issue.
+title: "[Safety]: "
+labels: ["safety"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic examples only. Do not post real private logs, transcripts, secrets, hostnames, usernames, absolute paths, machine IDs, or private project names.
+  - type: textarea
+    id: issue
+    attributes:
+      label: Issue
+      description: What safety boundary failed or is unclear?
+    validations:
+      required: true
+  - type: textarea
+    id: synthetic-repro
+    attributes:
+      label: Synthetic reproduction
+      description: Provide fake data that demonstrates the issue.
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should UNFABLE do instead?
+    validations:
+      required: true

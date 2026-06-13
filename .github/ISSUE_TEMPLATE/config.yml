@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Public safety boundary
+    url: https://github.com/
+    about: Do not post private logs, raw transcripts, secrets, or machine identifiers in public issues.

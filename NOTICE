@@ -1,0 +1,73 @@
+UNFABLE upstream attribution notice
+
+UNFABLE is released under the MIT License. See LICENSE.
+
+Bitcoin Core
+------------
+
+UNFABLE's commons and node framing is inspired by Bitcoin's public full-node
+model and community-run validation culture.
+
+Upstream: https://github.com/bitcoin/bitcoin
+Reference revision observed during bootstrap:
+debac5f2cd16b5e457888c63eec0e3c0bb86330c
+
+Bitcoin Core is released under the MIT License.
+
+Copyright (c) 2009-2026 The Bitcoin Core developers
+Copyright (c) 2009-2026 Bitcoin Developers
+
+No Bitcoin Core source code is vendored into UNFABLE v0. If Bitcoin Core source
+is copied into this repository later, retain the applicable copyright notices
+and MIT license text with that copied source.
+
+ICM / Fable Engine reference
+----------------------------
+
+UNFABLE's folder-as-program staging model was informed by a read-only ICM /
+Fable Engine reference supplied for this project. The reference shaped the idea
+of numbered stage folders, small context contracts, deterministic script leaves,
+and machine-checkable done conditions.
+
+No private transcripts or generated run artifacts from that reference should be
+published as UNFABLE source. If a canonical public upstream and license are added
+later, update this notice with the upstream URL, revision, copyright notice, and
+license text before vendoring source.
+
+TRIBE v2
+--------
+
+UNFABLE credits TRIBE v2 as contextual prior art for modeling response patterns
+and evaluating multimodal signal. It is not vendored into UNFABLE v0.
+
+Upstream: https://github.com/facebookresearch/tribev2
+Reference revision observed during bootstrap:
+38b3db073a7fa5bfbfc7fdd894b1a3536e4553e3
+
+License observed in upstream repository: Creative Commons
+Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).
+
+UNFABLE does not redistribute TRIBE v2 code, model weights, datasets, or Meta
+research materials. Any future integration must respect the non-commercial
+license and upstream attribution requirements.
+
+MiroFish
+--------
+
+UNFABLE credits MiroFish as contextual prior art for local/agentic simulation
+interfaces and swarm-style reasoning workflows. It is not vendored into UNFABLE
+v0.
+
+Primary upstream observed: https://github.com/666ghj/MiroFish
+Reference revision observed during bootstrap:
+96096ea0ff42b1a30cbc41a1560b8c91090f9968
+
+Related upstream observed: https://github.com/parety/Miro-Fish
+Reference revision observed during bootstrap:
+985f89f49acbb44ee14d9d680682c741a44eeebe
+
+License observed in both repositories: GNU Affero General Public License v3.0
+(AGPL-3.0).
+
+UNFABLE does not redistribute MiroFish source code. Any future integration must
+respect AGPL-3.0 obligations and keep license boundaries explicit.

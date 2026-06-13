@@ -1,0 +1,30 @@
+name: Public-safe contribution
+description: Propose a public-safe improvement to the UNFABLE commons.
+title: "[Contribution]: "
+labels: ["contribution"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include raw transcripts, secrets, hostnames, usernames, absolute paths, machine IDs, or private project names.
+  - type: textarea
+    id: contribution
+    attributes:
+      label: Contribution
+      description: What are you proposing?
+    validations:
+      required: true
+  - type: textarea
+    id: commons-benefit
+    attributes:
+      label: Commons benefit
+      description: How does this make the harness better for any model pointed at it?
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Public-safety check
+      description: Explain why this contains no private or identifying data.
+    validations:
+      required: true
