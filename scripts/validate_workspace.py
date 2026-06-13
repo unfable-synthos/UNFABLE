@@ -37,6 +37,11 @@ REQUIRED_FILES = [
     "docs/openai/current-openai-guidance.md",
     "docs/build-plan/local-git-bootstrap.md",
     "docs/safety/compliance-boundaries.md",
+    "docs/launch/quiet-launch-checklist.md",
+    "docs/launch/viral-without-leaks.md",
+    "docs/launch/hacker-news-draft.md",
+    "docs/launch/creator-brief.md",
+    "docs/launch/demo-script.md",
     "harness/run_harness.sh",
     "scripts/count_fable_tokens.py",
     "tests/fixtures/sanitizer-behavior.md",
@@ -135,6 +140,8 @@ def validate_docs(root: Path) -> list[str]:
     governance_root_doc = root / "GOVERNANCE.md"
     security_root_doc = root / "SECURITY.md"
     roadmap_doc = root / "ROADMAP.md"
+    launch_doc = root / "docs/launch/viral-without-leaks.md"
+    launch_checklist_doc = root / "docs/launch/quiet-launch-checklist.md"
 
     openai_text = openai_doc.read_text(encoding="utf-8") if openai_doc.is_file() else ""
     for required in (
@@ -217,6 +224,32 @@ def validate_docs(root: Path) -> list[str]:
     for required in ("CC BY-NC 4.0", "AGPL-3.0", "does not vendor"):
         if required not in attribution_text:
             errors.append(f"attribution doc missing license boundary: {required}")
+
+    launch_text = launch_doc.read_text(encoding="utf-8") if launch_doc.is_file() else ""
+    for required in (
+        "transparency without leaks",
+        "Do not chase growth",
+        "leaked prompts",
+        "private transcripts",
+        "model cloning",
+    ):
+        if required not in launch_text:
+            errors.append(f"launch doc missing safe-growth boundary: {required}")
+
+    launch_checklist_text = (
+        launch_checklist_doc.read_text(encoding="utf-8")
+        if launch_checklist_doc.is_file()
+        else ""
+    )
+    for required in (
+        "Hard Red Lines",
+        "leaked system prompts",
+        "raw private transcripts",
+        "API keys or secrets",
+        "jailbreak or policy-bypass material",
+    ):
+        if required not in launch_checklist_text:
+            errors.append(f"launch checklist missing red-line item: {required}")
 
     readme_text = readme_doc.read_text(encoding="utf-8") if readme_doc.is_file() else ""
     for required in ("Why Contribute", "What To Do First", "CONTRIBUTING.md"):

@@ -41,6 +41,7 @@ improves the shared tool.
 - Read the whitepaper: `docs/whitepaper/unfable-reasoning-commons.md`
 - Read the node spec: `docs/node/local-validation-node-spec.md`
 - Read the contributor guide: `CONTRIBUTING.md`
+- Read the launch guardrails: `docs/launch/viral-without-leaks.md`
 - Run validation: `bash harness/run_harness.sh`
 
 ## Current Status
@@ -62,6 +63,7 @@ CONTEXT.md                    Root router for where to work next
 assets/brand/                 Public UNFABLE ring icon assets
 _config/                      Stable project rules
 docs/                         Product, whitepaper, node, governance, and safety docs
+docs/launch/                  Legal-safe launch kit and outreach drafts
 stages/                       Numbered build workflow
 scripts/validate_workspace.py Structural validator
 harness/run_harness.sh        Machine-checkable done condition
@@ -89,6 +91,13 @@ bash harness/run_harness.sh
 
 That command is the current repo done condition. It validates required files,
 stage structure, and the presence of the local OpenAI/ICM-derived build docs.
+
+## Launch Frame
+
+UNFABLE's public launch frame is transparency without leaks. Do not use leaked
+system prompts, hidden provider instructions, raw transcripts, or private logs as
+growth fuel. Use the launch kit in `docs/launch/` for safe posts, creator
+outreach, and the first local demo.
 
 ## Local Fable Token Scan
 
