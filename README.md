@@ -1,5 +1,9 @@
 # UNFABLE
 
+<p align="center">
+  <img src="assets/brand/unfable-icon-dark-512.png" alt="UNFABLE ring icon" width="240">
+</p>
+
 UNFABLE is an MIT-licensed, public, always-free reasoning commons.
 
 The promise is simple: run a node, validate locally, contribute only a
@@ -55,6 +59,7 @@ This repository is in the local bootstrap phase.
 ```text
 AGENTS.md                     Codex operating instructions
 CONTEXT.md                    Root router for where to work next
+assets/brand/                 Public UNFABLE ring icon assets
 _config/                      Stable project rules
 docs/                         Product, whitepaper, node, governance, and safety docs
 stages/                       Numbered build workflow
@@ -69,6 +74,12 @@ SECURITY.md                    Safety and disclosure rules
 ROADMAP.md                     Public milestone path
 .github/                       Issue, PR, and CI templates
 ```
+
+## Brand Asset
+
+The primary icon is `assets/brand/unfable-icon-dark-512.png`. Transparent ring
+cutouts are also available under `assets/brand/` for layouts that already have a
+dark background.
 
 ## Verify
 
