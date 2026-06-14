@@ -51,3 +51,6 @@ Run the validation harness before publishing changes:
 ```bash
 bash harness/run_harness.sh
 ```
+
+For sanitizer behavior, use `docs/safety/redaction-policy-v0.md` as the
+canonical public-safe rule set.

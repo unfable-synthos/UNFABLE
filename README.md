@@ -39,8 +39,12 @@ improves the shared tool.
 ## What To Do First
 
 - Read the whitepaper: `docs/whitepaper/unfable-reasoning-commons.md`
+- Read the docs index: `docs/index.md`
+- Read the FAQ: `docs/faq.md`
 - Read maintainer notes: `MAINTAINERS.md`
 - Read the node spec: `docs/node/local-validation-node-spec.md`
+- Read the bundle schema: `docs/node/contribution-bundle-schema-v0.md`
+- Read the redaction policy: `docs/safety/redaction-policy-v0.md`
 - Read the contributor guide: `CONTRIBUTING.md`
 - Read the launch guardrails: `docs/launch/viral-without-leaks.md`
 - Run validation: `bash harness/run_harness.sh`
@@ -66,8 +70,12 @@ MAINTAINERS.md                Current maintainer runbook and safe operating note
 assets/brand/                 Public UNFABLE ring icon assets
 _config/                      Stable project rules
 docs/                         Product, whitepaper, node, governance, and safety docs
+docs/index.md                 Public docs map
+docs/faq.md                   First-reader questions and answers
 docs/launch/                  Legal-safe launch kit and outreach drafts
 docs/maintainers/             Detailed current-state maintainer notes
+docs/rfcs/                    Proposal templates for material changes
+examples/tiny-demo/           Tiny synthetic demo explanation
 .codex/skills/                Optional Codex skill for public-safe maintainer work
 stages/                       Numbered build workflow
 scripts/validate_workspace.py Structural validator
@@ -77,6 +85,7 @@ src/unfable/                  Future product source package
 tests/                        Future tests and fixtures
 NOTICE                         Upstream attribution
 CONTRIBUTING.md                How to contribute safely
+CODE_OF_CONDUCT.md             Contributor behavior baseline
 GOVERNANCE.md                  Equal node governance
 SECURITY.md                    Safety and disclosure rules
 ROADMAP.md                     Public milestone path

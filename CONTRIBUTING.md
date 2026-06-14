@@ -21,6 +21,7 @@ Good first contributions:
 - clearer prompt contracts
 - better evaluation rubrics
 - public-safe example bundles
+- RFCs for material node, schema, governance, or sanitizer changes
 - docs that help nontechnical node runners understand what is leaving their
   machine
 - tests that prove private identifiers are not emitted
@@ -66,6 +67,9 @@ PRs should explain:
 - why it improves the commons
 - how it avoids private-data leakage
 - what command was run to verify it
+
+Use `docs/rfcs/0000-template.md` for material changes to node behavior, bundle
+schema, sanitizer policy, governance, or public launch posture.
 
 ## Issues
 

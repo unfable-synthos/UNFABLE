@@ -22,6 +22,7 @@ REQUIRED_FILES = [
     ".github/ISSUE_TEMPLATE/public_safe_contribution.yml",
     ".github/ISSUE_TEMPLATE/safety_report.yml",
     ".github/workflows/validate.yml",
+    "CODE_OF_CONDUCT.md",
     "CONTRIBUTING.md",
     "GOVERNANCE.md",
     "LICENSE",
@@ -32,14 +33,19 @@ REQUIRED_FILES = [
     "_config/verification-contract.md",
     "_config/voice-and-conventions.md",
     "docs/product/unfable-product-brief.md",
+    "docs/index.md",
+    "docs/faq.md",
     "docs/architecture/icm-derived-folder-model.md",
     "docs/whitepaper/unfable-reasoning-commons.md",
     "docs/node/local-validation-node-spec.md",
+    "docs/node/contribution-bundle-schema-v0.md",
     "docs/governance/equal-node-governance.md",
+    "docs/rfcs/0000-template.md",
     "docs/credits/upstream-attribution.md",
     "docs/openai/current-openai-guidance.md",
     "docs/build-plan/local-git-bootstrap.md",
     "docs/safety/compliance-boundaries.md",
+    "docs/safety/redaction-policy-v0.md",
     "docs/launch/quiet-launch-checklist.md",
     "docs/launch/viral-without-leaks.md",
     "docs/launch/hacker-news-draft.md",
@@ -49,6 +55,7 @@ REQUIRED_FILES = [
     "harness/run_harness.sh",
     "scripts/build_tiny_demo.py",
     "scripts/count_fable_tokens.py",
+    "examples/tiny-demo/README.md",
     "tests/fixtures/sanitizer-behavior.md",
 ]
 
@@ -137,14 +144,20 @@ def validate_docs(root: Path) -> list[str]:
     errors: list[str] = []
     openai_doc = root / "docs/openai/current-openai-guidance.md"
     product_doc = root / "docs/product/unfable-product-brief.md"
+    docs_index_doc = root / "docs/index.md"
+    faq_doc = root / "docs/faq.md"
     safety_doc = root / "docs/safety/compliance-boundaries.md"
+    redaction_policy_doc = root / "docs/safety/redaction-policy-v0.md"
     whitepaper_doc = root / "docs/whitepaper/unfable-reasoning-commons.md"
     node_doc = root / "docs/node/local-validation-node-spec.md"
+    bundle_schema_doc = root / "docs/node/contribution-bundle-schema-v0.md"
     governance_doc = root / "docs/governance/equal-node-governance.md"
+    rfc_template_doc = root / "docs/rfcs/0000-template.md"
     license_doc = root / "LICENSE"
     notice_doc = root / "NOTICE"
     attribution_doc = root / "docs/credits/upstream-attribution.md"
     readme_doc = root / "README.md"
+    code_of_conduct_doc = root / "CODE_OF_CONDUCT.md"
     contributing_doc = root / "CONTRIBUTING.md"
     governance_root_doc = root / "GOVERNANCE.md"
     security_root_doc = root / "SECURITY.md"
@@ -152,6 +165,7 @@ def validate_docs(root: Path) -> list[str]:
     launch_doc = root / "docs/launch/viral-without-leaks.md"
     launch_checklist_doc = root / "docs/launch/quiet-launch-checklist.md"
     demo_script_doc = root / "docs/launch/demo-script.md"
+    tiny_demo_example_doc = root / "examples/tiny-demo/README.md"
     maintainers_doc = root / "MAINTAINERS.md"
     detailed_maintainer_doc = root / "docs/maintainers/2026-06-14_current-state.md"
     public_maintainer_skill = root / ".codex/skills/unfable-public-maintainer/SKILL.md"
@@ -171,11 +185,49 @@ def validate_docs(root: Path) -> list[str]:
     if "point any model at the harness" not in product_text.lower():
         errors.append("product brief must preserve model-agnostic harness language")
 
+    docs_index_text = docs_index_doc.read_text(encoding="utf-8") if docs_index_doc.is_file() else ""
+    for required in (
+        "Whitepaper",
+        "FAQ",
+        "Contribution bundle schema v0",
+        "Redaction policy v0",
+        "RFC template",
+        "Code of conduct",
+    ):
+        if required not in docs_index_text:
+            errors.append(f"docs index missing navigation item: {required}")
+
+    faq_text = faq_doc.read_text(encoding="utf-8") if faq_doc.is_file() else ""
+    for required in (
+        "Does UNFABLE upload my logs?",
+        "No. UNFABLE has no paid tiers",
+        "transparency without leaks",
+        "not a model clone",
+    ):
+        if required not in compact_text(faq_text):
+            errors.append(f"FAQ missing public answer: {required}")
+
     safety_text = safety_doc.read_text(encoding="utf-8") if safety_doc.is_file() else ""
     if "Not Allowed" not in safety_text:
         errors.append("safety doc must include Not Allowed section")
     if NO_TIER_PHRASE not in compact_text(safety_text):
         errors.append("safety doc must include the no-tier principle")
+
+    redaction_policy_text = (
+        redaction_policy_doc.read_text(encoding="utf-8")
+        if redaction_policy_doc.is_file()
+        else ""
+    )
+    redaction_policy_compact = compact_text(redaction_policy_text)
+    for required in (
+        "Uploading is never automatic in v0",
+        "raw prompts",
+        "hostnames",
+        "private project names",
+        "fail closed",
+    ):
+        if required not in redaction_policy_compact:
+            errors.append(f"redaction policy missing required rule: {required}")
 
     whitepaper_text = (
         whitepaper_doc.read_text(encoding="utf-8") if whitepaper_doc.is_file() else ""
@@ -199,6 +251,19 @@ def validate_docs(root: Path) -> list[str]:
         if required not in node_text:
             errors.append(f"node spec missing required privacy language: {required}")
 
+    bundle_schema_text = (
+        bundle_schema_doc.read_text(encoding="utf-8") if bundle_schema_doc.is_file() else ""
+    )
+    for required in (
+        "unfable.contribution_bundle.v0",
+        "automatic_upload",
+        "machine_derived",
+        "Forbidden Public Fields",
+        "Synthetic Example",
+    ):
+        if required not in bundle_schema_text:
+            errors.append(f"bundle schema missing required section: {required}")
+
     governance_text = (
         governance_doc.read_text(encoding="utf-8") if governance_doc.is_file() else ""
     )
@@ -206,6 +271,18 @@ def validate_docs(root: Path) -> list[str]:
         errors.append("governance doc must preserve equal node say")
     if "No governance token" not in governance_text:
         errors.append("governance doc must reject governance-token framing")
+
+    rfc_template_text = (
+        rfc_template_doc.read_text(encoding="utf-8") if rfc_template_doc.is_file() else ""
+    )
+    for required in (
+        "Public-Safe Data Impact",
+        "Governance Impact",
+        "Test Plan",
+        "Open Questions",
+    ):
+        if required not in rfc_template_text:
+            errors.append(f"RFC template missing required section: {required}")
 
     license_text = license_doc.read_text(encoding="utf-8") if license_doc.is_file() else ""
     if "MIT License" not in license_text:
@@ -265,9 +342,32 @@ def validate_docs(root: Path) -> list[str]:
             errors.append(f"launch checklist missing red-line item: {required}")
 
     readme_text = readme_doc.read_text(encoding="utf-8") if readme_doc.is_file() else ""
-    for required in ("Why Contribute", "What To Do First", "CONTRIBUTING.md", "MAINTAINERS.md"):
+    for required in (
+        "Why Contribute",
+        "What To Do First",
+        "CONTRIBUTING.md",
+        "MAINTAINERS.md",
+        "docs/index.md",
+        "docs/faq.md",
+        "docs/node/contribution-bundle-schema-v0.md",
+        "docs/safety/redaction-policy-v0.md",
+    ):
         if required not in readme_text:
             errors.append(f"README missing public-facing repo hook: {required}")
+
+    code_of_conduct_text = (
+        code_of_conduct_doc.read_text(encoding="utf-8")
+        if code_of_conduct_doc.is_file()
+        else ""
+    )
+    for required in (
+        "transparency without leaks",
+        "Doxxing",
+        "pseudonymous contributors",
+        "leaked prompts",
+    ):
+        if required not in code_of_conduct_text:
+            errors.append(f"CODE_OF_CONDUCT missing required boundary: {required}")
 
     contributing_text = (
         contributing_doc.read_text(encoding="utf-8") if contributing_doc.is_file() else ""
@@ -344,6 +444,21 @@ def validate_docs(root: Path) -> list[str]:
     ):
         if required not in demo_script_text:
             errors.append(f"demo script doc missing tiny-demo language: {required}")
+
+    tiny_demo_example_text = (
+        tiny_demo_example_doc.read_text(encoding="utf-8")
+        if tiny_demo_example_doc.is_file()
+        else ""
+    )
+    for required in (
+        "privacy_mode: public_safe",
+        "automatic_upload: false",
+        "What It Proves",
+        "What It Does Not Prove",
+        "Expected result: no matches",
+    ):
+        if required not in tiny_demo_example_text:
+            errors.append(f"tiny demo example missing required language: {required}")
 
     return errors
 
