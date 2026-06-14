@@ -11,6 +11,7 @@ from pathlib import Path
 
 REQUIRED_FILES = [
     "README.md",
+    "HANDOFF.md",
     "AGENTS.md",
     "CONTEXT.md",
     ".gitignore",
@@ -42,6 +43,7 @@ REQUIRED_FILES = [
     "docs/launch/hacker-news-draft.md",
     "docs/launch/creator-brief.md",
     "docs/launch/demo-script.md",
+    "docs/handoff/2026-06-14_unfable-current-state.md",
     "harness/run_harness.sh",
     "scripts/build_tiny_demo.py",
     "scripts/count_fable_tokens.py",
@@ -144,6 +146,8 @@ def validate_docs(root: Path) -> list[str]:
     launch_doc = root / "docs/launch/viral-without-leaks.md"
     launch_checklist_doc = root / "docs/launch/quiet-launch-checklist.md"
     demo_script_doc = root / "docs/launch/demo-script.md"
+    handoff_doc = root / "HANDOFF.md"
+    detailed_handoff_doc = root / "docs/handoff/2026-06-14_unfable-current-state.md"
 
     openai_text = openai_doc.read_text(encoding="utf-8") if openai_doc.is_file() else ""
     for required in (
@@ -254,7 +258,7 @@ def validate_docs(root: Path) -> list[str]:
             errors.append(f"launch checklist missing red-line item: {required}")
 
     readme_text = readme_doc.read_text(encoding="utf-8") if readme_doc.is_file() else ""
-    for required in ("Why Contribute", "What To Do First", "CONTRIBUTING.md"):
+    for required in ("Why Contribute", "What To Do First", "CONTRIBUTING.md", "HANDOFF.md"):
         if required not in readme_text:
             errors.append(f"README missing public-facing repo hook: {required}")
 
@@ -280,6 +284,30 @@ def validate_docs(root: Path) -> list[str]:
     roadmap_text = roadmap_doc.read_text(encoding="utf-8") if roadmap_doc.is_file() else ""
     if "Non-Roadmap" not in roadmap_text or "Model cloning" not in roadmap_text:
         errors.append("ROADMAP must include non-roadmap safety boundaries")
+
+    handoff_text = handoff_doc.read_text(encoding="utf-8") if handoff_doc.is_file() else ""
+    for required in (
+        "UNFABLE Contributors <contributors@unfable.invalid>",
+        "transparency without leaks",
+        "Do not publish",
+        "scripts/build_tiny_demo.py",
+    ):
+        if required not in handoff_text:
+            errors.append(f"HANDOFF missing resume/safety language: {required}")
+
+    detailed_handoff_text = (
+        detailed_handoff_doc.read_text(encoding="utf-8")
+        if detailed_handoff_doc.is_file()
+        else ""
+    )
+    for required in (
+        "Public Identity",
+        "Tiny Demo",
+        "Legal And Safety Boundary",
+        "Do not push from a personal GitHub account",
+    ):
+        if required not in detailed_handoff_text:
+            errors.append(f"detailed handoff missing required section: {required}")
 
     demo_script_text = (
         demo_script_doc.read_text(encoding="utf-8") if demo_script_doc.is_file() else ""

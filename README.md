@@ -39,6 +39,7 @@ improves the shared tool.
 ## What To Do First
 
 - Read the whitepaper: `docs/whitepaper/unfable-reasoning-commons.md`
+- Read the handoff: `HANDOFF.md`
 - Read the node spec: `docs/node/local-validation-node-spec.md`
 - Read the contributor guide: `CONTRIBUTING.md`
 - Read the launch guardrails: `docs/launch/viral-without-leaks.md`
@@ -61,10 +62,12 @@ This repository is in the local bootstrap phase.
 ```text
 AGENTS.md                     Codex operating instructions
 CONTEXT.md                    Root router for where to work next
+HANDOFF.md                    Current resume point and safe operating notes
 assets/brand/                 Public UNFABLE ring icon assets
 _config/                      Stable project rules
 docs/                         Product, whitepaper, node, governance, and safety docs
 docs/launch/                  Legal-safe launch kit and outreach drafts
+docs/handoff/                 Detailed current-state handoff notes
 stages/                       Numbered build workflow
 scripts/validate_workspace.py Structural validator
 scripts/build_tiny_demo.py    Synthetic public-safe bundle demo

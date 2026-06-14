@@ -8,6 +8,8 @@
 *.swp
 *.swo
 Screenshot *.png
+UNFABLE GitHub Analysis.html
+UNFABLE GitHub Analysis_files/
 
 # Python
 __pycache__/
