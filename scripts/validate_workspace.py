@@ -11,9 +11,11 @@ from pathlib import Path
 
 REQUIRED_FILES = [
     "README.md",
-    "HANDOFF.md",
+    "MAINTAINERS.md",
     "AGENTS.md",
     "CONTEXT.md",
+    ".codex/skills/unfable-public-maintainer/SKILL.md",
+    ".codex/skills/unfable-public-maintainer/agents/openai.yaml",
     ".gitignore",
     ".github/PULL_REQUEST_TEMPLATE.md",
     ".github/ISSUE_TEMPLATE/config.yml",
@@ -43,7 +45,7 @@ REQUIRED_FILES = [
     "docs/launch/hacker-news-draft.md",
     "docs/launch/creator-brief.md",
     "docs/launch/demo-script.md",
-    "docs/handoff/2026-06-14_unfable-current-state.md",
+    "docs/maintainers/2026-06-14_current-state.md",
     "harness/run_harness.sh",
     "scripts/build_tiny_demo.py",
     "scripts/count_fable_tokens.py",
@@ -52,7 +54,8 @@ REQUIRED_FILES = [
 
 REQUIRED_STAGE_SECTIONS = ["## Inputs", "## Process", "## Outputs", "## Completion"]
 STAGE_RE = re.compile(r"^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
-PUBLIC_TEXT_GLOBS = ("*.md", "*.py", "*.toml", ".gitignore", "LICENSE")
+PUBLIC_TEXT_GLOBS = ("*.md", "*.py", "*.toml", "*.yaml", "*.yml", ".gitignore", "LICENSE")
+FORBIDDEN_PUBLIC_PATHS = ("HANDOFF.md", "docs/handoff")
 FORBIDDEN_PUBLIC_MARKERS = (
     "/" + "Users" + "/",
     "br" + "ett",
@@ -73,6 +76,9 @@ def validate_required_files(root: Path) -> list[str]:
         path = root / rel
         if not path.is_file():
             errors.append(f"missing required file: {rel}")
+    for rel in FORBIDDEN_PUBLIC_PATHS:
+        if (root / rel).exists():
+            errors.append(f"stale public handoff path should be renamed: {rel}")
     return errors
 
 
@@ -146,8 +152,9 @@ def validate_docs(root: Path) -> list[str]:
     launch_doc = root / "docs/launch/viral-without-leaks.md"
     launch_checklist_doc = root / "docs/launch/quiet-launch-checklist.md"
     demo_script_doc = root / "docs/launch/demo-script.md"
-    handoff_doc = root / "HANDOFF.md"
-    detailed_handoff_doc = root / "docs/handoff/2026-06-14_unfable-current-state.md"
+    maintainers_doc = root / "MAINTAINERS.md"
+    detailed_maintainer_doc = root / "docs/maintainers/2026-06-14_current-state.md"
+    public_maintainer_skill = root / ".codex/skills/unfable-public-maintainer/SKILL.md"
 
     openai_text = openai_doc.read_text(encoding="utf-8") if openai_doc.is_file() else ""
     for required in (
@@ -258,7 +265,7 @@ def validate_docs(root: Path) -> list[str]:
             errors.append(f"launch checklist missing red-line item: {required}")
 
     readme_text = readme_doc.read_text(encoding="utf-8") if readme_doc.is_file() else ""
-    for required in ("Why Contribute", "What To Do First", "CONTRIBUTING.md", "HANDOFF.md"):
+    for required in ("Why Contribute", "What To Do First", "CONTRIBUTING.md", "MAINTAINERS.md"):
         if required not in readme_text:
             errors.append(f"README missing public-facing repo hook: {required}")
 
@@ -285,19 +292,21 @@ def validate_docs(root: Path) -> list[str]:
     if "Non-Roadmap" not in roadmap_text or "Model cloning" not in roadmap_text:
         errors.append("ROADMAP must include non-roadmap safety boundaries")
 
-    handoff_text = handoff_doc.read_text(encoding="utf-8") if handoff_doc.is_file() else ""
+    maintainers_text = (
+        maintainers_doc.read_text(encoding="utf-8") if maintainers_doc.is_file() else ""
+    )
     for required in (
         "UNFABLE Contributors <contributors@unfable.invalid>",
         "transparency without leaks",
         "Do not publish",
         "scripts/build_tiny_demo.py",
     ):
-        if required not in handoff_text:
-            errors.append(f"HANDOFF missing resume/safety language: {required}")
+        if required not in maintainers_text:
+            errors.append(f"MAINTAINERS missing resume/safety language: {required}")
 
-    detailed_handoff_text = (
-        detailed_handoff_doc.read_text(encoding="utf-8")
-        if detailed_handoff_doc.is_file()
+    detailed_maintainer_text = (
+        detailed_maintainer_doc.read_text(encoding="utf-8")
+        if detailed_maintainer_doc.is_file()
         else ""
     )
     for required in (
@@ -306,8 +315,23 @@ def validate_docs(root: Path) -> list[str]:
         "Legal And Safety Boundary",
         "Do not push from a personal GitHub account",
     ):
-        if required not in detailed_handoff_text:
-            errors.append(f"detailed handoff missing required section: {required}")
+        if required not in detailed_maintainer_text:
+            errors.append(f"detailed maintainer notes missing required section: {required}")
+
+    public_maintainer_skill_text = (
+        public_maintainer_skill.read_text(encoding="utf-8")
+        if public_maintainer_skill.is_file()
+        else ""
+    )
+    public_maintainer_skill_compact = compact_text(public_maintainer_skill_text)
+    for required in (
+        "transparency without leaks",
+        "no paid tiers, no VIP unlocks, no early-access hierarchy, and no reputation gate",
+        "MAINTAINERS.md",
+        "Do not push with a personal GitHub actor",
+    ):
+        if required not in public_maintainer_skill_compact:
+            errors.append(f"public maintainer skill missing required guardrail: {required}")
 
     demo_script_text = (
         demo_script_doc.read_text(encoding="utf-8") if demo_script_doc.is_file() else ""
@@ -331,7 +355,7 @@ def validate_public_text(root: Path) -> list[str]:
         paths.update(root.rglob(pattern))
 
     for path in sorted(paths):
-        if ".git" in path.parts or path.name == "UNFABLE Technical Handoff Doc.pages":
+        if ".git" in path.parts:
             continue
         try:
             text = path.read_text(encoding="utf-8")

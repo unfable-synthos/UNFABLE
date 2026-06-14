@@ -1,4 +1,4 @@
-# UNFABLE Handoff
+# UNFABLE Maintainer Notes
 
 Start here when resuming UNFABLE.
 
@@ -20,7 +20,7 @@ The public remote is:
 https://github.com/unfable-synthos/UNFABLE.git
 ```
 
-Local history may be ahead of the remote if recent handoff, launch, or demo
+Local history may be ahead of the remote if recent maintainer, launch, or demo
 commits have not been pushed yet. Do not push with a personal GitHub actor.
 
 ## Resume Commands
@@ -76,4 +76,5 @@ The launch frame is:
 transparency without leaks
 ```
 
-See `docs/handoff/2026-06-14_unfable-current-state.md` for the full handoff.
+See `docs/maintainers/2026-06-14_current-state.md` for the full current-state
+notes.

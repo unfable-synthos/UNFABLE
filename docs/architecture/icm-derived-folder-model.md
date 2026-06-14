@@ -12,7 +12,7 @@ the folder structure is part of the program.
 | L1 | `CONTEXT.md` | Root router from user intent to stage |
 | L2 | `stages/NN-name/CONTEXT.md` | Stage contract: inputs, process, outputs |
 | L3 | `_config/`, `docs/`, `references/` | Stable rules and reusable knowledge |
-| L4 | `stages/*/output/` | Per-run artifacts and handoffs |
+| L4 | `stages/*/output/` | Per-run artifacts and review packets |
 
 For the commons model, the local validation node is a script-leaf that reads
 private local transcripts, writes public-safe summaries, and leaves contribution
@@ -29,7 +29,7 @@ Every stage has:
 - Inputs: what to read and why.
 - Process: the work to perform.
 - Outputs: files to create or update.
-- Completion: where the next handoff goes.
+- Completion: where the next review packet goes.
 
 Contracts should stay small. If a stage needs lots of background, move that
 background into references or docs and link it.

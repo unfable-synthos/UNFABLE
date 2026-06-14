@@ -1,4 +1,4 @@
-# UNFABLE Current-State Handoff
+# UNFABLE Current State
 
 ## One-Line Summary
 
@@ -18,18 +18,11 @@ repo creation, push events, Actions, and public activity feeds.
 
 ## Local Git State To Expect
 
-Recent local commits:
+The baseline includes the reasoning-commons docs, ring icon assets, safe launch
+kit, tiny public-safe demo, and maintainer notes.
 
-```text
-d7b20a3 Add tiny public-safe demo
-9f7937b Add safe launch kit
-da0ff9f Ignore local environment files
-18f2d85 Add UNFABLE ring icon assets
-5563298 Bootstrap UNFABLE reasoning commons
-```
-
-The local repo may be ahead of `origin/main` until a fresh neutral token/session
-is used to push. If pushing, use only the neutral owner and verify:
+The local repo may be ahead of `origin/main` after new maintainer, launch, or
+demo commits. If pushing, use only the neutral owner and verify:
 
 ```bash
 git remote -v

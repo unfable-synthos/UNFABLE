@@ -1,14 +1,14 @@
 # UNFABLE Product Brief
 
-Source note: this brief is based on the first-page preview of
-`UNFABLE Technical Handoff Doc.pages`, created on 2026-06-13. The original Pages
-bundle remains local and is ignored by Git by default.
+Source note: this brief is based on the first-page preview of a local technical
+source draft created on 2026-06-13. The original Pages bundle remains local and
+is ignored by Git by default.
 
 ## Origin
 
-The handoff describes UNFABLE as a legally compliant technical specification
-that preserves the useful spirit of a creative brainstorm while omitting unsafe
-or policy-violating content.
+The source draft describes UNFABLE as a legally compliant technical
+specification that preserves the useful spirit of a creative brainstorm while
+omitting unsafe or policy-violating content.
 
 ## Core Mission
 
@@ -26,7 +26,7 @@ users a structured project folder with:
 - agent instructions
 - evaluation tools
 - human review gates
-- reproducible handoffs
+- reproducible review packets
 - local validation and sanitization before contribution
 - equal provisional governance for everyone who runs a valid node
 - model-agnostic usage: point any model at the harness

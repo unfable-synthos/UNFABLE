@@ -5,7 +5,7 @@ UNFABLE should become a clean local Git repo before any remote push.
 ## Bootstrap Steps
 
 1. Initialize Git locally.
-2. Keep the Pages source handoff ignored unless the user explicitly wants to
+2. Keep the Pages source draft ignored unless the user explicitly wants to
    version it.
 3. Track markdown docs, stage contracts, scripts, source placeholders, license,
    and tests.

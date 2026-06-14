@@ -1,0 +1,4 @@
+interface:
+  display_name: "UNFABLE Public Maintainer"
+  short_description: "Keep UNFABLE public-safe and neutral"
+  default_prompt: "Use $unfable-public-maintainer to prepare a neutral, public-safe UNFABLE repo change."
